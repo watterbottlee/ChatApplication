@@ -20,7 +20,7 @@ import com.substring.chat.repositories.RoomRepository;
 public class ChatController {
 
 
-	private RoomRepository roomRepository;
+	private final RoomRepository roomRepository;
 	
 	public ChatController(RoomRepository roomRepository) {
 		this.roomRepository=roomRepository;
@@ -32,6 +32,9 @@ public class ChatController {
 	public Message sendMessage(
 			@DestinationVariable String roomId,
 			@RequestBody MessageRequest request) {
+        System.out.println("=== MESSAGE RECEIVED ===");
+        System.out.println("Room ID: " + roomId);
+        System.out.println("Request: " + request.getContent());
 		Room room = roomRepository.findByRoomId(request.getRoomId());
 		Message message = new Message();
 		message.setContent(request.getContent());
@@ -39,14 +42,11 @@ public class ChatController {
 		message.setTimestamp(LocalDateTime.now());
 		
 		if(room!=null) {
-			room.getMesseges().add(message);
+			room.getMessages().add(message);
 			roomRepository.save(room);
-			
 		}else {
 			throw new RuntimeException("room not found");
 		}
 		return message;
-		
 	}
-	
 }

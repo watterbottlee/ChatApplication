@@ -11,6 +11,7 @@ export default defineConfig({
   server: {
     host: true, // Allows binding to external IPs
     port: 5173, // Optional: Specify port if needed
+    allowedHosts: ['096dfa3cb317.ngrok-free.app']
   },
 
 })

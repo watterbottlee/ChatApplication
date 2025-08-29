@@ -4,19 +4,30 @@ export const createRoomApi= async (roomDetail) =>{
 
     const respone=await httpClient.post(`api/v1/rooms`,roomDetail,{
         headers:{
-            "content-type":"text/plain",
+            "Content-Type": "application/json",
         }
     });
     return respone.data;
 };
-export const joinChatApi= async (roomId)=>{
 
-    const response=await httpClient.get(`/api/v1/rooms/${roomId}`);
+export const joinChatApi = async (roomRequest) => {
+    console.log("object is",roomRequest)    
+    const response = await httpClient.post(`/api/v1/rooms/room`, roomRequest, { 
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
+    console.log("response is",response.data)
     return response.data;
-
 };
-export const getMessagess = async(roomId,size=50,page=0)=>{
 
-    const response = await httpClient.get(`/api/v1/rooms/${roomId}/messages?size=${size}&page=${page}`);
+export const getMessagess = async (roomRequest, size = 50, page = 0) => {
+    
+    const response = await httpClient.get(`/api/v1/rooms/messages?size=${size}&page=${page}`, {
+        data: roomRequest,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
     return response.data;
 };
