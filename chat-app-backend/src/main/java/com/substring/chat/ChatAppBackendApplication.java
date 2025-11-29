@@ -10,5 +10,4 @@ public class ChatAppBackendApplication {
 		SpringApplication.run(ChatAppBackendApplication.class, args);
 		System.out.println("app is working");
 	}
-
 }

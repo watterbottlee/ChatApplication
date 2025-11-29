@@ -7,8 +7,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -26,8 +24,5 @@ public class Message {
         this.timestamp=LocalDateTime.now();
         
     }
-
-
-
 
 }

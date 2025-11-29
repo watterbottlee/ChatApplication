@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 
 public class Room {
-    private String id;  //mongodb unique identifier
+    private String id;
     private String roomId;
     private String password;
     private List<Message> messages = new ArrayList<>();

@@ -14,20 +14,14 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
 	public void configureMessageBroker(MessageBrokerRegistry config) {
        
 		config.enableSimpleBroker("/topic");
-		// /topic/messages
-		
 		config.setApplicationDestinationPrefixes("/app");
-	    // /app/chat.
-		//server-side: @MessagingMapping("/chat")
-	}
-	
-	@Override
-	public void registerStompEndpoints(StompEndpointRegistry registry) {
 
-		registry.addEndpoint("/chat")  //connection establishment
-		        .setAllowedOrigins(AppConstants.FRONT_END_BASE_URL)
-		        .withSockJS();
 	}
-	// .chat endpoint pe connection stablish hogi
+
+    @Override
+    public void registerStompEndpoints(StompEndpointRegistry registry) {
+        registry.addEndpoint("/chat")
+                .setAllowedOriginPatterns("*");
+    }
 
 }
