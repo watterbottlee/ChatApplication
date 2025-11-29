@@ -6,11 +6,14 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(),
+    tailwindcss()
   ],
   server: {
-    host: true, // Allows binding to external IPs
-    port: 5173, // Optional: Specify port if needed
-  },
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      '1aa75abab758.ngrok-free.app'
+    ]
+  }
 
 })

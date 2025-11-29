@@ -8,7 +8,6 @@ public class ChatAppBackendApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ChatAppBackendApplication.class, args);
-		System.out.println("kanishk is working");
+		System.out.println("app is working");
 	}
-
 }
